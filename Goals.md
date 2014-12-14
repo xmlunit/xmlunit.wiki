@@ -16,3 +16,9 @@
 * restrict the functionality to what is needed for testing XML, in
   particular, drop support for HTML and leave it to other libraries to
   translate HTML to XML
+
+In addition, look into solving some of the issues and feature requests
+raised against XMLUnit 1.x that had to be rejected for backwards
+compatibility reasons, these are collected by the
+["XMLUnit 1.x feature request" label](https://github.com/xmlunit/xmlunit/issues?q=is%3Aopen+is%3Aissue+label%3A%22XMLUnit+1.x+feature+request%22).
+
