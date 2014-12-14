@@ -20,5 +20,5 @@
 In addition, look into solving some of the issues and feature requests
 raised against XMLUnit 1.x that had to be rejected for backwards
 compatibility reasons, these are collected by the
-["XMLUnit 1.x feature request" label](https://github.com/xmlunit/xmlunit/issues?q=is%3Aopen+is%3Aissue+label%3A%22XMLUnit+1.x+feature+request%22).
+["XMLUnit 1.x feature request" label](https://github.com/xmlunit/xmlunit/issues?q=is%3Aissue+label%3A%22XMLUnit+1.x+feature+request%22).
 
