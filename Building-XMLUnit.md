@@ -22,7 +22,7 @@ The tests of XMLUnit depend on JUnit 4.x (`legacy` uses JUnit 3.x and also depen
 
 ### Discussion
 
-Harald Brabenetz (@brabenetz) suggests to use Apache Maven rather than Ant and started to work on migrating the build in [a branch](https://github.com/brabenetz/xmlunit/tree/2.0-maven-changes).  The main benefits he wants to achieve:
+[Harald Brabenetz](https://github.com/brabenetz) suggests to use Apache Maven rather than Ant and started to work on migrating the build in [a branch](https://github.com/brabenetz/xmlunit/tree/2.0-maven-changes).  The main benefits he wants to achieve:
 
 - Modern IDEs can read the pom.xml and configure the Projects
   automatically (no manual selection where the source folders or the
@@ -54,4 +54,4 @@ Tests are run using NUnit 2.x and the `constraints` assembly even has a runtime 
 
 ### Discussion
 
-Stefan Bodewig (@bodewig)'s main development platform is Linux, so the build process must not require Visual Studio.  MSBuild/xbuild may be options, in particular it may be easier to create and publish NuGet packages using them.
+[Stefan Bodewig](https://github.com/bodewig)'s main development platform is Linux, so the build process must not require Visual Studio.  MSBuild/xbuild may be options, in particular it may be easier to create and publish NuGet packages using them.
