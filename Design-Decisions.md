@@ -1,9 +1,9 @@
-# Specifying Input
+## Specifying Input
 
-# XSLT Convenience Layer
+## XSLT Convenience Layer
 
-# Evaluating XPath Expressions
+## Evaluating XPath Expressions
 
-# Validating Documents and Schemas
+## Validating Documents and Schemas
 
-# The DifferenceEngine
+## The `DifferenceEngine`
