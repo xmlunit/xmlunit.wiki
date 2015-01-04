@@ -18,6 +18,22 @@ The `Transformation` class in `org.xmlunit.transform` provides a thin layer of T
 
 ## Evaluating XPath Expressions
 
+The `XPathEngine` interface is minimal as it is expected that more advanced features like expecting the outcome to correspond to a certain regular expression can better be implemented by matchers or constraints.  In fact Hamcrest's `StringMatcher` and NUnit's `StringAssert` should be able to go a long way for testing.
+
+### Discussion
+
+Should there be support to evaluate an XPath as qualified name the way XMLUnit for Java's assertXpathEvaluatesTo with a QualifiedName argument does or is this better implemented in a matcher on top of `selectNodes`?
+
 ## Validating Documents and Schemas
 
+The primary target for validation support is XML schema and it is well covered by JAXP and `System.Xml.Schema`, but the API shall be open to be extended to other "schema" languages.  The schema languages are identified by strings rather than enums as string values are needed at least for JAXP anyway and .NET enums are not very convenient if you want to do more than just enumerate a set of values.
+
+The Java version supports DTDs via a validating `SAXParser` and any schema language JAXP supports - this includes Relax NG's XML syntax if all the required libraries are available.  The .NET version supports DTD and the deprecated XDR - at least as long as the .NET Framework version still supports XDR.
+
+### Discussion
+
+Should there be a way to register additional languages and custom validators for them?
+
 ## The `DifferenceEngine`
+
+## Fluent Builders
