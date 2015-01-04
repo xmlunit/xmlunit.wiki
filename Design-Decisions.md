@@ -36,7 +36,7 @@ Should there be a way to register additional languages and custom validators for
 
 ## The `DifferenceEngine`
 
-The core `DifferenceEngine` only performs comparisons and provides hooks for all kinds of decision making.  It must not modify inputs, ignore contents or stop the comparison by itself, this is the job of interface implementations the user can select.
+The core `DifferenceEngine` only performs comparisons and provides hooks for all kinds of decision making.  It must not modify inputs, ignore contents or stop the comparison by itself, this is the job of interface implementations the user can select.  The `compare` method drives a single comparison of two inputs and provides information about the atomic comparisons it performs to the registered listeners.
 
 Many of the "hooks" or "helpers" are similar to what XMLUnit for Java 1.x provided, some have changed their name or the method signatures of the interface.
 
@@ -44,7 +44,9 @@ The 1.x `DifferenceListener` interface had two responsibilities, recording diffe
 
 In 2.x the responsibilities are distributed differently.  `DifferenceEvaluator` is responsible for determining the severity of all comparisons, even those that seem to be equal.  A special severity `ComparisonResult.CRITICAL` halts the comparision as a whole.  The `ComparisonListener` is notified of any kind of comparison and it is possible to selectively subscribe to comparisons whose outcome is equal, different or to all comparisons.
 
-XMLUnit 2.x will always ignore the order of attributes as the order is irrelevant according to the standard and XML parsers are free to modify the order as they see fit anyway.
+The `DifferenceEvaluators` class contains few implementations of `DifferenceEvaluator` including the `Default` implementation which uses similar rules to XMLUnit for Java 1.x's `DifferenceEngine`.
+
+XMLUnit 2.x will always ignore the order of attributes as the order is irrelevant according to the standard and XML parsers are free to modify the order as they see fit anyway.  The default `DifferenceEvaluator` considers text nodes and CDATA sections similar as CDATA sections are really only serialization artifacts.
 
 ### Discussion
 
