@@ -7,3 +7,5 @@
   * [Evaluating XPath Expressions](https://github.com/xmlunit/xmlunit/wiki/Design-Decisions#evaluating-xpath-expressions)
   * [Validating Documents and Schemas](https://github.com/xmlunit/xmlunit/wiki/Design-Decisions#validating-documents-and-schemas)
   * [The DifferenceEngine](https://github.com/xmlunit/xmlunit/wiki/Design-Decisions#the-differenceengine)
+  * [Fluent Builders](https://github.com/xmlunit/xmlunit/wiki/Design-Decisions#fluent-builders)
+
