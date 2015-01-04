@@ -36,4 +36,18 @@ Should there be a way to register additional languages and custom validators for
 
 ## The `DifferenceEngine`
 
+The core `DifferenceEngine` only performs comparisons and provides hooks for all kinds of decision making.  It must not modify inputs, ignore contents or stop the comparison by itself, this is the job of interface implementations the user can select.
+
+Many of the "hooks" or "helpers" are similar to what XMLUnit for Java 1.x provided, some have changed their name or the method signatures of the interface.
+
+The 1.x `DifferenceListener` interface had two responsibilities, recording differences found and determining the severity of a difference - it is never informed of comparisons the `DifferenceEngine` considered equal, this is the job of `MatchTracker`, which can not alter the comparisons outcome.  Whether the comparison as a whole should continue or not is decided by a `ComparisionController`.
+
+In 2.x the responsibilities are distributed differently.  `DifferenceEvaluator` is responsible for determining the severity of all comparisons, even those that seem to be equal.  A special severity `ComparisonResult.CRITICAL` halts the comparision as a whole.  The `ComparisonListener` is notified of any kind of comparison and it is possible to selectively subscribe to comparisons whose outcome is equal, different or to all comparisons.
+
+XMLUnit 2.x will always ignore the order of attributes as the order is irrelevant according to the standard and XML parsers are free to modify the order as they see fit anyway.
+
+### Discussion
+
+Right now the implementation is split into `AbstractDifferenceEngine` and `DOMDifferenceEngine` as DOM is quite memory hungry and a pull parser based implementation may be possible - possibly providing only a subset of functionality.  On the other hand some of the helper interfaces like `NodeMatcher` completely rely on DOM, so the engine isn't really independent.  We should either drop the idea of ever providing something based on anything else but DOM or find different abstractions for those helpers. 
+
 ## Fluent Builders
