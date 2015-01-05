@@ -79,3 +79,7 @@ result = ...
 which wasn't any better either.  We even used code generation at one point, but it was ugly as well.  Right now comparisons are chained in construct that perform a certain deferred comparison only if the result is not already known to be `CRITICAL`.  This doesn't really look pretty in Java without lambdas either.  It would be good to find a nicer approach.
 
 ## Fluent Builders
+
+All parts of XMLUnit described so far provide traditional APIs that may be cumbersome to use in certain context like when formulating unit tests.  This is particularly true when configuring a `DifferenceEngine` with various options and perform a comparison.
+
+Builders using a fluent style are provided to create `Source`s from various inputs or perform XSLT transformations.  There will be a builder for comparing XML documents and probably a related builder that helps configuring the node matching algorithms.
