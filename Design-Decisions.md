@@ -1,6 +1,6 @@
 ## General
 
-The public API of the core libraries will very similar between the Java and .NET implementations.  At the same time they will use the established idioms of the respective platform.  Interfaces are prefixed by `I` in the .NET version but not the Java version, delegates replace single-method interfaces, properties replace getter/setter pairs and events replace `addXYZListener` methods.
+The public API of the core libraries will be very similar between the Java and .NET implementations.  At the same time they will use the established idioms of the respective platform.  Interfaces are prefixed by `I` in the .NET version but not the Java version, delegates replace single-method interfaces, properties replace getter/setter pairs and events replace `addXYZListener` methods.
 
 In order to make the implemented algorithms similar, implementation differences between Java's and .NET's XML stacks are hidden behind helper methods in the `org.xmlunit.util` package and the `Org.XmlUnit.Util` namespace.
 
@@ -56,7 +56,7 @@ XMLUnit 2.x will always ignore the order of attributes as the order is irrelevan
 
 Right now the implementation is split into `AbstractDifferenceEngine` and `DOMDifferenceEngine` as DOM is quite memory hungry and a pull parser based implementation may be possible - possibly providing only a subset of functionality.  On the other hand some of the helper interfaces like `NodeMatcher` completely rely on DOM, so the engine isn't really independent.  We should either drop the idea of ever providing something based on anything else but DOM or find different abstractions for those helpers. 
 
-Should we better separate the two responsibilities of `DifferenceEvaluator` into separate interfaces?
+Should we better separate the two responsibilities of `DifferenceEvaluator` into separate interfaces?  The current approach has to modify the result in order to stop comparison, so you can't tell `SIMILAR` from `DIFFERENT` anymore.
 
 `NodeMatcher` is not enough if we want to provide a way to completely ignore sub-trees.  A related request is to be able to ignore certain attributes - see [#2](https://github.com/xmlunit/xmlunit/issues/2).  We should think about merging this into `NodeMatcher`, which then means we need to deal with "LOOKUP" comparisons in a different way as right now the `DifferenceEngine` causes them for all nodes not returned by `NodeMatcher`.
 
