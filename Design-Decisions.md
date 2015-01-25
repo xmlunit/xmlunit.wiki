@@ -42,9 +42,20 @@ Many of the "hooks" or "helpers" are similar to what XMLUnit for Java 1.x provid
 
 The 1.x `DifferenceListener` interface had two responsibilities, recording differences found and determining the severity of a difference - it is never informed of comparisons the `DifferenceEngine` considered equal, this is the job of `MatchTracker`, which can not alter the comparisons outcome.  Whether the comparison as a whole should continue or not is decided by a `ComparisionController`.
 
-In 2.x the responsibilities are distributed differently.  `DifferenceEvaluator` is responsible for determining the severity of all comparisons, even those that seem to be equal.  A special severity `ComparisonResult.CRITICAL` halts the comparision as a whole.  The `ComparisonListener` is notified of any kind of comparison and it is possible to selectively subscribe to comparisons whose outcome is equal, different or to all comparisons.
+In 2.x the responsibilities are distributed differently.
+`DifferenceEvaluator` is responsible for determining the severity of
+all comparisons, even those that seem to be equal.  The
+`ComparisonListener` is notified of any kind of comparison and it is
+possible to selectively subscribe to comparisons whose outcome is
+equal, different or to all comparisons.  `Comparisoncontroller` can
+halt the comparision as a whole, only its interface has changes when
+compared to XMLUnit for Java 1.x.  
 
 The `DifferenceEvaluators` class contains few implementations of `DifferenceEvaluator` including the `Default` implementation which uses similar rules to XMLUnit for Java 1.x's `DifferenceEngine`.
+
+The `ComparisonControllers` class contains two trivial
+implementations, `Default` which behaves like `DetailedDiff` in 1.x
+and `StopWhenDifferent` which behaves like `Diff`.
 
 In order to deal with documents that differ in the order of child nodes of a given parent XMLUnit for Java 1.x allowed the algorithm that identified which child element of the test document with which one of the child element to be overridden by a custom `ElementQualifier` implementations.  There was no way to influence the selection of pairs for non-element children like comments.
 
@@ -55,8 +66,6 @@ XMLUnit 2.x will always ignore the order of attributes as the order is irrelevan
 ### Discussion
 
 Right now the implementation is split into `AbstractDifferenceEngine` and `DOMDifferenceEngine` as DOM is quite memory hungry and a pull parser based implementation may be possible - possibly providing only a subset of functionality.  On the other hand some of the helper interfaces like `NodeMatcher` completely rely on DOM, so the engine isn't really independent.  We should either drop the idea of ever providing something based on anything else but DOM or find different abstractions for those helpers. 
-
-Should we better separate the two responsibilities of `DifferenceEvaluator` into separate interfaces?  The current approach has to modify the result in order to stop comparison, so you can't tell `SIMILAR` from `DIFFERENT` anymore.
 
 `NodeMatcher` is not enough if we want to provide a way to completely ignore sub-trees.  A related request is to be able to ignore certain attributes - see [#2](https://github.com/xmlunit/xmlunit/issues/2).  We should think about merging this into `NodeMatcher`, which then means we need to deal with "LOOKUP" comparisons in a different way as right now the `DifferenceEngine` causes them for all nodes not returned by `NodeMatcher`.
 
@@ -76,7 +85,15 @@ if (result == CRITICAL) {
 result = ...
 ```
 
-which wasn't any better either.  We even used code generation at one point, but it was ugly as well.  Right now comparisons are chained in construct that perform a certain deferred comparison only if the result is not already known to be `CRITICAL`.  This doesn't really look pretty in Java without lambdas either.  It would be good to find a nicer approach.
+(at that time `DifferenceEvaluator` was responsible for stopping the
+comparison process with a special `ComparisonResult`)
+
+which wasn't any better either.  We even used code generation at one
+point, but it was ugly as well.  Right now comparisons are chained in
+construct that perform a certain deferred comparison only if the
+`ComparisonController` didn't signal to stop the whole comparison
+process.  This doesn't really look pretty in Java without lambdas
+either.  It would be good to find a nicer approach.
 
 ## Fluent Builders
 
