@@ -12,23 +12,21 @@ The tests of XMLUnit depend on JUnit 4.x (`legacy` uses JUnit 3.x and also depen
 
 ## .NET
 
-XMLUnit for .NET builds using NAnt, run `nant -projecthelp` for the available
-targets, but mainly you want to run
+XMLUnit for .NET uses NuGet and `msbuild`/`xbuild` - or Visual Studio.
+
+When using Visual Studio the build should automatically refresh the NuGet packages, build the `core` and `constraints` assemblies as well as the unit test projects and run all NUnit tests.
+
+When not using Visual Studio you need to [install nuget](http://docs.nuget.org/consume/installing-nuget) as well as `msbuild` or `xbuild` and run
 
 ```sh
-$ nant
+$ nuget restore XMLUnit.NET.sln
 ```
 
-in order to compile `core` and `constraints` and build the assemblies.
+once to download the packages used by XMLUnit during the build (really only NUnit right now).  After that you can run `msbuild` or `xbuild` like
 
 ```sh
-$ nant test
+$ xbuild /p:Configuration=Debug XMLUnit.NET.sln
 ```
+which compiles `core` and `constraints`, builds the assemblies and executes the NUnit tests.
 
-executes the NUnit tests.
-
-Tests are run using NUnit 2.x and the `constraints` assembly even has a runtime dependency on it.  NUnit is checked into the repository and referenced by the build file.
-
-### Discussion
-
-[Stefan Bodewig](https://github.com/bodewig)'s main development platform is Linux, so the build process must not require Visual Studio.  MSBuild/xbuild may be options, in particular it may be easier to create and publish NuGet packages using them.
+Tests are run using NUnit 2.x and the `constraints` assembly even has a runtime dependency on it.
