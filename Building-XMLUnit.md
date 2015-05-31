@@ -30,3 +30,21 @@ $ xbuild /p:Configuration=Debug XMLUnit.NET.sln
 which compiles `core` and `constraints`, builds the assemblies and executes the NUnit tests.
 
 Tests are run using NUnit 2.x and the `constraints` assembly even has a runtime dependency on it.
+
+# Generating API Documentation
+
+API documentation is currently not published automatically to the website but created manually.  The Java SNAPSHOTs contain javadocs jars.
+
+## Java
+
+```sh
+$ mvn javadoc:aggregate
+```
+
+builds javadocs for all three modules and merges them into a single documentation tree.
+
+## .NET
+
+API docs are based on XML comments and some external files for namespace level docs.  Currently the API docs are generated using monodoc, the shell script [`run-monodoc.sh`](https://github.com/xmlunit/xmlunit.net/blob/master/src/doc/monodoc/run-monodoc.sh) creates static HTML documentation in `build/html`.
+
+The main requirement for the API docs is "static HTML".  Experimenting with Sandcastle has only lead to formats that require an extra viewer or an interactive ASP.NET webapp, neither is acceptable.  If anybody known about a better option, help is very much appreciated.
