@@ -27,5 +27,5 @@ This is a bit more complex, in particular since my (Stefan's) preferred work env
 * make sure things build as expected `msbuild XMLUnit.sln`
 * commit the changes, tag the commit `git tag -s -m "Tagging 2.0.0-alpha-02" v2.0.0-alpha-02`
 * build release artifacts `msbuild /p:Configuration=Release XMLUnit.NET.sln`
-* build the nuget packages `.\.nuget\NuGet.exe pack src\main\net-core\XMLUnit.Core.csproj -Properties "Configuration=Release;Platform=AnyCPU" -Symbols -OutputDirectory build\` and ``
+* build the nuget packages `.\.nuget\NuGet.exe pack src\main\net-core\XMLUnit.Core.csproj -Properties "Configuration=Release;Platform=AnyCPU" -Symbols -OutputDirectory build\` and `.\.nuget\NuGet.exe pack src\main\net-constraints\XMLUnit.Constraints.csproj  -Properties "Configuration=Release;Platform=AnyCPU" -Symbols -OutputDirectory build\`
 * publish the nuget packages
