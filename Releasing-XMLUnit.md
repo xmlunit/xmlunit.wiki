@@ -17,3 +17,15 @@ At the time of this writing (XMLUnit 2.0.0-alpha-02) you cannot build the javado
 * go to https://github.com/xmlunit/xmlunit/releases and "draft a new release" for the tag, upload all the tars and zips created by the script together with their checksums and signatures
 * verify the uploaded files and after that publish the release
 * bump the version inside the poms and commit/push the change `mvn versions:set -DnewVersion=2.0.0-alpha-03-SNAPSHOT -DgenerateBackupPoms=false`
+
+## Releasing XMLUnit.NET
+
+This is a bit more complex, in particular since my (Stefan's) preferred work environment is Linux but the release binaries need to get built on Windows (so I get proper `.pdb`s and nuget works as expected).  Most likely things could be more streamlined if the release manager had more experience publishing OSS .NET libraries ;-)
+
+* make sure your `master` branch is at HEAD
+* set the version number inside `src/doc/monodoc/core/index.xml` and `src/shared/CommonAssemblyInfo.cs`
+* make sure things build as expected `msbuild XMLUnit.sln`
+* commit the changes, tag the commit `git tag -s -m "Tagging 2.0.0-alpha-02" v2.0.0-alpha-02`
+* build release artifacts `msbuild /p:Configuration=Release XMLUnit.NET.sln`
+* build the nuget packages `.\.nuget\NuGet.exe pack src\main\net-core\XMLUnit.Core.csproj -Properties "Configuration=Release;Platform=AnyCPU" -Symbols -OutputDirectory build\` and ``
+* publish the nuget packages
