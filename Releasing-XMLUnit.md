@@ -29,3 +29,11 @@ This is a bit more complex, in particular since my (Stefan's) preferred work env
 * build release artifacts `msbuild /p:Configuration=Release XMLUnit.NET.sln`
 * build the nuget packages `.\.nuget\NuGet.exe pack src\main\net-core\XMLUnit.Core.csproj -Properties "Configuration=Release;Platform=AnyCPU" -Symbols -OutputDirectory build\` and `.\.nuget\NuGet.exe pack src\main\net-constraints\XMLUnit.Constraints.csproj  -Properties "Configuration=Release;Platform=AnyCPU" -Symbols -OutputDirectory build\`
 * publish the nuget packages
+* build the apidocs for the site `./src/doc/monodoc/run-monodoc.sh`
+* publish the apidocs to the website
+* create the more conventional tarballs `./create-dist.sh 2.0.0-alpha-02`
+* pgp sign the tarballs `gpg --detach-sign --armor`
+* push the tag `git push --tags`
+* go to https://github.com/xmlunit/xmlunit.net/releases and "draft a new release" for the tag, upload all the tars and zips created by the script together with their checksums and signatures
+* verify the uploaded files and after that publish the release
+* bump the version number inside `src/doc/monodoc/core/index.xml` and `src/shared/CommonAssemblyInfo.cs` and commit/push the change
