@@ -8,7 +8,7 @@ At the time of this writing (XMLUnit 2.0.0-alpha-02) you cannot build the javado
 * set the version number inside the POMs `mvn versions:set -DnewVersion=2.0.0-alpha-02 -DgenerateBackupPoms=false`
 * make sure things build as expected `mvn clean test`
 * commit the changes, tag the commit `git tag -s -m "Tagging 2.0.0-alpha-02" v2.0.0-alpha-02`
-* build and publish the maven artifacts `mvn clean deploy -Psonatype-oss-release`
+* build and publish the maven artifacts `mvn clean deploy -Psonatype-oss-release,release`
 * login to Sonatype's OSS Nexus check the artifacts looks fine, close the staging repo and release it.
 * build the javadocs for the site `mvn javadoc:aggregate`
 * publish the javadocs to the website
