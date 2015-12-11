@@ -29,7 +29,7 @@ $ xbuild /p:Configuration=Debug XMLUnit.NET.sln
 ```
 which compiles `core` and `constraints`, builds the assemblies and executes the NUnit tests.
 
-Tests are run using NUnit 2.x and the `constraints` assembly even has a runtime dependency on it.
+Tests are run using NUnit 3.x and the `constraints` assemblies even have a runtime dependency on NUnit 2.x and 3.x respectively.
 
 # Generating API Documentation
 
