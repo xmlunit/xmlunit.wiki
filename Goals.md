@@ -7,7 +7,7 @@
 * create a core library without any external dependencies
 * create optional libraries on top of the core - currently planned:
   - `xmlunit-matchers` containing [Hamcrest](http://hamcrest.org/) matchers
-  - `net-constraints` containing [NUnit](http://nunit.org/)
+  - `net-constraints` containing [NUnit](http://nunit.org/), actually two of them, one for NUnit 2.x and one for 3.x
   constraints
   - `xmlunit-legacy` providing an XMLUnit 1.x compatibility layer which
     requires JUnit 3
