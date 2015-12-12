@@ -1,11 +1,10 @@
-Obviously only people with access to XMLUnit's git repository can cut releases.  For the Java version you also need write access to the `org.xmlunit` groupId at [Sonatype's OSS Nexus](http://central.sonatype.org/pages/ossrh-guide.html), for the .NET version you need permission to publish the XMLUnit [Nuget](http://www.nuget.org/packages/xmlunit-core/) [packages](http://www.nuget.org/packages/xmlunit-constraints/).
+Obviously only people with access to XMLUnit's git repository can cut releases.  For the Java version you also need write access to the `org.xmlunit` groupId at [Sonatype's OSS Nexus](http://central.sonatype.org/pages/ossrh-guide.html), for the .NET version you need permission to publish the [XMLUnit](http://www.nuget.org/packages/XMLUnit.Core/) [Nuget](http://www.nuget.org/packages/XMLUnit.NUnit2.Constraints/) [packages](http://www.nuget.org/packages/XMLUnit.NUnit3.Constraints/).
 
 ## Releasing XMLUnit for Java
 
-At the time of this writing (XMLUnit 2.0.0-alpha-02) you cannot build the javadocs (and thus the release) wit Java8.
-
 * make sure your `master` branch is at HEAD
 * set the version number inside the POMs `mvn versions:set -DnewVersion=2.0.0-alpha-02 -DgenerateBackupPoms=false`
+* set the version number and release date in `RELEASE-NOTES.md`
 * make sure things build as expected `mvn clean test`
 * commit the changes, tag the commit `git tag -s -m "Tagging 2.0.0-alpha-02" v2.0.0-alpha-02`
 * build and publish the maven artifacts `mvn clean deploy -Psonatype-oss-release,release`
@@ -24,6 +23,7 @@ This is a bit more complex, in particular since my (Stefan's) preferred work env
 
 * make sure your `master` branch is at HEAD
 * set the version number inside `src/doc/monodoc/core/index.xml` and `src/shared/CommonAssemblyInfo.cs` - for the assembly version pick the one AppVeyor is going to use after you've pushed the commit (i.e. one bigger than the last build number)
+* set the version number and release date in `RELEASE-NOTES.md`
 * make sure things build as expected `msbuild XMLUnit.sln`
 * commit the changes, tag the commit `git tag -s -m "Tagging 2.0.0-alpha-02" v2.0.0-alpha-02`
 * build release artifacts `msbuild /p:Configuration=Release XMLUnit.NET.sln`
