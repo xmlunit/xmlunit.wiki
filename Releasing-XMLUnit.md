@@ -24,7 +24,7 @@ This is a bit more complex, in particular since my (Stefan's) preferred work env
 * make sure your `master` branch is at HEAD
 * set the version number inside `src/doc/monodoc/core/index.xml` and `src/shared/CommonAssemblyInfo.cs` - for the assembly version pick the one AppVeyor is going to use after you've pushed the commit (i.e. one bigger than the last build number)
 * set the version number and release date in `RELEASE_NOTES.md`
-* make sure things build as expected `msbuild XMLUnit.sln`
+* make sure things build as expected `msbuild XMLUnit.NET.sln`
 * commit the changes, tag the commit `git tag -s -m "Tagging 2.0.0-alpha-02" v2.0.0-alpha-02`
 * build release artifacts `msbuild /p:Configuration=Release XMLUnit.NET.sln`
 * build the nuget packages
