@@ -41,4 +41,4 @@ This is a bit more complex, in particular since my (Stefan's) preferred work env
 * push the tag `git push --tags`
 * go to https://github.com/xmlunit/xmlunit.net/releases and "draft a new release" for the tag, upload all the tars and zips created by the script together with their checksums and signatures
 * verify the uploaded files and after that publish the release
-* bump the version number inside `src/doc/monodoc/core/index.xml` and `src/shared/CommonAssemblyInfo.cs` and commit/push the change
+* bump the version number inside `appveyor.yml`, `src/doc/monodoc/core/index.xml` and `src/shared/CommonAssemblyInfo.cs` and commit/push the change
