@@ -16,6 +16,7 @@ Obviously only people with access to XMLUnit's git repository can cut releases. 
 * go to https://github.com/xmlunit/xmlunit/releases and "draft a new release" for the tag, upload all the tars and zips created by the script together with their checksums and signatures
 * verify the uploaded files and after that publish the release
 * bump the version inside the poms and commit/push the change `mvn versions:set -DnewVersion=2.0.0-alpha-03-SNAPSHOT -DgenerateBackupPoms=false`
+* close the [milestone](https://github.com/xmlunit/xmlunit/milestones) for the release and create a new one for the next release
 
 ## Releasing XMLUnit.NET
 
@@ -42,3 +43,4 @@ This is a bit more complex, in particular since my (Stefan's) preferred work env
 * go to https://github.com/xmlunit/xmlunit.net/releases and "draft a new release" for the tag, upload all the tars and zips created by the script together with their checksums and signatures
 * verify the uploaded files and after that publish the release
 * bump the version number inside `appveyor.yml`, `src/doc/monodoc/core/index.xml` and `src/shared/CommonAssemblyInfo.cs` and commit/push the change
+* close the [milestone](https://github.com/xmlunit/xmlunit.net/milestones) for the release and create a new one for the next release
