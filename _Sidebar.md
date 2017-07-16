@@ -1,5 +1,5 @@
 * [Goals of XMLUnit 2.x](Goals)
-* [Building XMLUnit](Building XMLUnit)
+* [Building XMLUnit](Building-XMLUnit)
 * [Releasing XMLUnit](Releasing-XMLUnit)
 * Design Decisions
   * [General](https://github.com/xmlunit/xmlunit/wiki/Design-Decisions#general)
