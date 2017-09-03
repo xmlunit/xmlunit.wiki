@@ -23,7 +23,7 @@ Obviously only people with access to XMLUnit's git repository can cut releases. 
 This is a bit more complex, in particular since my (Stefan's) preferred work environment is Linux but the release binaries need to get built on Windows (so I get proper `.pdb`s and nuget works as expected).  Most likely things could be more streamlined if the release manager had more experience publishing OSS .NET libraries ;-)
 
 * make sure your `master` branch is at HEAD
-* set the version number inside `src/doc/monodoc/core/index.xml` and `src/shared/CommonAssemblyInfo.cs` - for the assembly version pick the one AppVeyor is going to use after you've pushed the commit (i.e. one bigger than the last build number)
+* set the version number inside `src/doc/monodoc/core/index.xml` and `src/shared/CommonAssemblyInfo.cs` - for the assembly version pick the one AppVeyor is going to use after you've pushed the commit (i.e. one bigger than the [last build number](https://ci.appveyor.com/project/bodewig/xmlunit-net))
 * set the version number and release date in `RELEASE_NOTES.md`
 * make sure things build as expected `msbuild XMLUnit.NET.sln`
 * commit the changes, tag the commit `git tag -s -m "Tagging 2.0.0-alpha-02" v2.0.0-alpha-02`
