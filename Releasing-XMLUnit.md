@@ -29,12 +29,12 @@ This is a bit more complex, in particular since my (Stefan's) preferred work env
 * commit the changes, tag the commit `git tag -s -m "Tagging 2.0.0-alpha-02" v2.0.0-alpha-02`
 * build release artifacts `msbuild /p:Configuration=Release XMLUnit.NET.sln`
 * build the nuget packages
+  (I had to add `-MSBuildVersion 4.0` after upgrading NuGet as it didn't like to use MSBuild 3.5)
 ```
 .\.nuget\NuGet.exe pack src\main\net-core\XMLUnit.Core.csproj -Properties "Configuration=Release;Platform=AnyCPU" -Symbols -OutputDirectory build\ -MSBuildVersion 4.0
 .\.nuget\NuGet.exe pack src\main\net-constraints-nunit2\XMLUnit.NUnit2.Constraints.csproj  -Properties "Configuration=Release;Platform=AnyCPU" -Symbols -OutputDirectory build -MSBuildVersion 4.0
 .\.nuget\NuGet.exe pack src\main\net-constraints-nunit3\XMLUnit.NUnit3.Constraints.csproj  -Properties "Configuration=Release;Platform=AnyCPU" -Symbols -OutputDirectory build -MSBuildVersion 4.0
 ```
-  (I had to add `-MSBuildVersion 4.0` after upgrading NuGet as it didn't like to use MSBuild 3.5.
 * publish the nuget packages
 * build the apidocs for the site `./src/doc/monodoc/run-monodoc.sh`
 * publish the apidocs to the website
