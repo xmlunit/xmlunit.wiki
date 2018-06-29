@@ -65,10 +65,6 @@ XMLUnit 2.x will always ignore the order of attributes as the order is irrelevan
 
 ### Discussion
 
-`NodeMatcher` is not enough if we want to provide a way to completely ignore sub-trees.  A related request is to be able to ignore certain attributes - see [#2](https://github.com/xmlunit/xmlunit/issues/2).  We should think about merging this into `NodeMatcher`, which then means we need to deal with "LOOKUP" comparisons in a different way as right now the `DifferenceEngine` causes them for all nodes not returned by `NodeMatcher`.
-
-`ElementQualifier` questions and problems are by far the most common issues that have come up on the mailing list or the sourceforge forum.  In particular people feel the need to have different selection algorithms for different parts of the documents.  We need to provide an easier way to fill that need, easier than "write your own implementation".
-
 `DOMDifferenceEngine` is a long class and the fact it recurses into the structure makes it difficult to stop the comparison at a arbitrary level.  The XMLUnit for Java 1.x version used exception for control flow, which didn't feel right.  The first 2.x implementations were littered with 
 
 ```
