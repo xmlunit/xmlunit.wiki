@@ -34,6 +34,7 @@ This is a bit more complex, in particular since my (Stefan's) preferred work env
 .\.nuget\NuGet.exe pack src\main\net-core\XMLUnit.Core.csproj -Properties "Configuration=Release;Platform=AnyCPU" -Symbols -OutputDirectory build\ -MSBuildVersion 4.0
 .\.nuget\NuGet.exe pack src\main\net-constraints-nunit2\XMLUnit.NUnit2.Constraints.csproj  -Properties "Configuration=Release;Platform=AnyCPU" -Symbols -OutputDirectory build -MSBuildVersion 4.0
 .\.nuget\NuGet.exe pack src\main\net-constraints-nunit3\XMLUnit.NUnit3.Constraints.csproj  -Properties "Configuration=Release;Platform=AnyCPU" -Symbols -OutputDirectory build -MSBuildVersion 4.0
+.\.nuget\NuGet.exe pack src\main\net-placeholders\XMLUnit.Placeholders.csproj -Properties "Configuration=Release;Platform=AnyCPU" -Symbols -OutputDirectory build -MSBuildVersion 4.0
 ```
 * publish the nuget packages
 * build the apidocs for the site `./src/doc/monodoc/run-monodoc.sh`
