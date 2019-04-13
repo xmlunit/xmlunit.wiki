@@ -38,7 +38,7 @@ dotnet test src/tests/net-placeholders/XMLUnit.Placeholders.Tests.csproj
 * build release artifacts:
 ```sh
 msbuild /p:Configuration=Release XMLUnit.NET.NetFramework.sln
-dotnet build `XMLUnit.NET.sln -c Release
+dotnet build XMLUnit.NET.sln -c Release
 ```
 * build the nuget packages
 ```
