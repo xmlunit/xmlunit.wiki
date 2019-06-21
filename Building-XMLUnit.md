@@ -21,7 +21,7 @@ When using Visual Studio the build should automatically refresh the NuGet packag
 When not using Visual Studio you need to [install nuget](http://docs.nuget.org/consume/installing-nuget) as well as `msbuild` or `xbuild` and run
 
 ```sh
-$ nuget restore XMLUnit.NET.sln
+$ nuget restore XMLUnit.NET.NetFramework.sln
 ```
 
 once to download the packages used by XMLUnit during the build (really only NUnit right now).  After that you can run `msbuild` or `xbuild` like
