@@ -61,9 +61,9 @@ but was not.
 ```
 
 1. Extra newlines with spaces between elements.
-2. The elements with CDATA are in new lines with spaces.
+2. The elements with CDATA are in new lines with spaces. (This issue has been fixed in Java 14. Tested it with the 14-ea+6-171 build)
 
-Both cases are known issues related to the changes in the JDK. We can found more details here https://github.com/CodeFX-org/java-9-wtf/tree/master/xml-transformer and https://stackoverflow.com/questions/3891375/how-to-read-a-text-file-resource-into-java-unit-test.
+Both cases are known issues related to the changes in the JDK. We can found more details here https://github.com/CodeFX-org/java-9-wtf/tree/master/xml-transformer, https://stackoverflow.com/questions/55853220/handling-change-in-newlines-by-xml-transformation-for-cdata-from-java-8-to-java, and https://bugs.java.com/bugdatabase/view_bug.do?bug_id=JDK-8223291.
 
 In order to mitigate them, we can use the `replaceAll()` function with a regex:
 
