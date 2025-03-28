@@ -29,23 +29,30 @@ This is a bit more complex, in particular since my (Stefan's) preferred work env
 * make sure things build as expected:
 ```sh
 msbuild XMLUnit.NET.NetFramework.sln
+msbuild src/main/net-constraints-nunit4/NetFramework/XMLUnit.NUnit4.Constraints.NetFramework.csproj
+export DOTNET_ROLL_FORWARD=Major # on ps $env:DOTNET_ROLL_FORWARD = "Major"
 dotnet restore XMLUnit.NET.sln
 dotnet build XMLUnit.NET.sln
+dotnet build src/main/net-constraints-nunit4/XMLUnit.NUnit4.Constraints.csproj
 dotnet test src/tests/net-core/XMLUnit.Core.Tests.csproj
 dotnet test src/tests/net-constraints-nunit3/XMLUnit.NUnit3.Constraints.Test.csproj
 dotnet test src/tests/net-placeholders/XMLUnit.Placeholders.Tests.csproj
+dotnet test src/tests/net-constraints-nunit4/XMLUnit.NUnit4.Constraints.Test.csproj
 ```
 * commit the changes, tag the commit `git tag -s -m "Tagging 2.0.0-alpha-02" v2.0.0-alpha-02`
 * build release artifacts:
 ```sh
 msbuild /p:Configuration=Release XMLUnit.NET.NetFramework.sln
+msbuild /p:Configuration=Release src/main/net-constraints-nunit4/NetFramework/XMLUnit.NUnit4.Constraints.NetFramework.csproj
 dotnet build XMLUnit.NET.sln -c Release
+dotnet build src/main/net-constraints-nunit4/XMLUnit.NUnit4.Constraints.csproj -c Release
 ```
 * build the nuget packages
 ```
 NuGet pack src\main\net-core\XMLUnit.Core.nuspec -Symbols -OutputDirectory build\ -Properties version=2.7.0-beta-01
 NuGet pack src\main\net-constraints-nunit2\XMLUnit.NUnit2.Constraints.nuspec -Symbols -OutputDirectory build -Properties version=2.7.0-beta-01
 NuGet pack src\main\net-constraints-nunit3\XMLUnit.NUnit3.Constraints.nuspec -Symbols -OutputDirectory build -Properties version=2.7.0-beta-01
+NuGet pack src\main\net-constraints-nunit4\XMLUnit.NUnit4.Constraints.nuspec -Symbols -OutputDirectory build -Properties version=2.7.0-beta-01
 NuGet pack src\main\net-placeholders\XMLUnit.Placeholders.nuspec -Symbols -OutputDirectory build -Properties version=2.7.0-beta-01
 ```
 * publish the nuget packages
