@@ -1,10 +1,10 @@
-Obviously only people with access to XMLUnit's git repository can cut releases.  For the Java version you also need write access to the `org.xmlunit` groupId at [Sonatype's OSS Nexus](http://central.sonatype.org/pages/ossrh-guide.html), for the .NET version you need permission to publish the [XMLUnit](http://www.nuget.org/packages/XMLUnit.Core/) [Nuget](http://www.nuget.org/packages/XMLUnit.NUnit2.Constraints/) [packages](http://www.nuget.org/packages/XMLUnit.NUnit3.Constraints/).
+Obviously only people with access to XMLUnit's git repository can cut releases.  For the Java version you also need write access to the `org.xmlunit` groupId at [Sonatype's Centra Portall](https://central.sonatype.org/publish/publish-portal-guide/), for the .NET version you need permission to publish the [XMLUnit](http://www.nuget.org/packages/XMLUnit.Core/) [Nuget](http://www.nuget.org/packages/XMLUnit.NUnit2.Constraints/) [packages](http://www.nuget.org/packages/XMLUnit.NUnit3.Constraints/).
 
 ## Releasing XMLUnit for Java
 
 * make sure your `main` branch is at HEAD
 * set the version number inside the POMs `mvn versions:set -DnewVersion=2.0.0-alpha-02 -DgenerateBackupPoms=false`
-* set the version number in `.travis.yml`
+* set the version number in `.circleci/config.yml`
 * set the version number and release date in `RELEASE-NOTES.md`
 * make sure things build as expected `mvn clean test`
 * commit the changes, tag the commit `git tag -s -m "Tagging 2.0.0-alpha-02" v2.0.0-alpha-02`
@@ -16,7 +16,7 @@ Obviously only people with access to XMLUnit's git repository can cut releases. 
 * push the tag `git push --tags`
 * go to https://github.com/xmlunit/xmlunit/releases and "draft a new release" for the tag, upload all the tars and zips created by the script together with their checksums and signatures
 * verify the uploaded files and after that publish the release
-* bump the version inside the poms and `.travis.yml` and commit/push the change `mvn versions:set -DnewVersion=2.0.0-alpha-03-SNAPSHOT -DgenerateBackupPoms=false`
+* bump the version inside the poms and `.circleci/config.yml` and commit/push the change `mvn versions:set -DnewVersion=2.0.0-alpha-03-SNAPSHOT -DgenerateBackupPoms=false`
 * close the [milestone](https://github.com/xmlunit/xmlunit/milestones) for the release and create a new one for the next release
 
 ## Releasing XMLUnit.NET
