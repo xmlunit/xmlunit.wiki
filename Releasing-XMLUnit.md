@@ -9,7 +9,7 @@ Obviously only people with access to XMLUnit's git repository can cut releases. 
 * make sure things build as expected `mvn clean test`
 * commit the changes, tag the commit `git tag -s -m "Tagging 2.0.0-alpha-02" v2.0.0-alpha-02`
 * build and publish the maven artifacts `mvn clean deploy -Psonatype-central-release,release [-Dgpg.keyname=localKeyId]`
-* login to [Sonatype's OSS Nexus](https://oss.sonatype.org/) check the artifacts looks fine, close the staging repo and release it.
+* login to [Sonatype's Central Portal](https://central.sonatype.com/publishing/deployments) check the artifacts looks fine and publish it.
 * build the javadocs for the site `mvn javadoc:aggregate`
 * publish the javadocs to the website
 * create the more conventional tarballs `./create-bin-dist.sh 2.0.0-alpha-02`
