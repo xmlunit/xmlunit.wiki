@@ -40,26 +40,15 @@ dotnet test src/tests/net-placeholders/XMLUnit.Placeholders.Tests.csproj
 dotnet test src/tests/net-constraints-nunit4/XMLUnit.NUnit4.Constraints.Test.csproj
 ```
 * commit the changes, tag the commit `git tag -s -m "Tagging 2.0.0-alpha-02" v2.0.0-alpha-02`
-* build release artifacts:
+* build release artifacts and nuget packages:
 ```sh
-msbuild /p:Configuration=Release XMLUnit.NET.NetFramework.sln
-msbuild /p:Configuration=Release src/main/net-constraints-nunit4/NetFramework/XMLUnit.NUnit4.Constraints.NetFramework.csproj
-dotnet build XMLUnit.NET.sln -c Release
-dotnet build src/main/net-constraints-nunit4/XMLUnit.NUnit4.Constraints.csproj -c Release
-```
-* build the nuget packages
-```
-NuGet pack src\main\net-core\XMLUnit.Core.nuspec -Symbols -OutputDirectory build\ -Properties version=2.7.0-beta-01
-NuGet pack src\main\net-constraints-nunit2\XMLUnit.NUnit2.Constraints.nuspec -Symbols -OutputDirectory build -Properties version=2.7.0-beta-01
-NuGet pack src\main\net-constraints-nunit3\XMLUnit.NUnit3.Constraints.nuspec -Symbols -OutputDirectory build -Properties version=2.7.0-beta-01
-NuGet pack src\main\net-constraints-nunit4\XMLUnit.NUnit4.Constraints.nuspec -Symbols -OutputDirectory build -Properties version=2.7.0-beta-01
-NuGet pack src\main\net-placeholders\XMLUnit.Placeholders.nuspec -Symbols -OutputDirectory build -Properties version=2.7.0-beta-01
+./scripts/build-and-package.ps1 -Version 2.11.1
 ```
 * publish the nuget packages
 * build the apidocs for the site `./src/doc/monodoc/run-monodoc.sh`
 * publish the apidocs to the website
+* create SBOMs `./scripts/generate-sboms.ps1 -Version 2.11.1`
 * create the more conventional tarballs `./create-dist.sh 2.0.0-alpha-02`
-* pgp sign the tarballs `gpg --detach-sign --armor`
 * push the tag `git push --tags`
 * go to https://github.com/xmlunit/xmlunit.net/releases and "draft a new release" for the tag, upload all the tars and zips created by the script together with their checksums and signatures
 * verify the uploaded files and after that publish the release
