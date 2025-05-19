@@ -3,7 +3,11 @@ Obviously only people with access to XMLUnit's git repository can cut releases. 
 ## Releasing XMLUnit for Java
 
 * make sure your `main` branch is at HEAD
-* set the version number inside the POMs `mvn versions:set -DnewVersion=2.0.0-alpha-02 -DgenerateBackupPoms=false`
+* set the version number inside the POMs
+```
+mvn versions:set -DnewVersion=2.0.0-alpha-02 -DgenerateBackupPoms=false
+mvn versions:set -DnewVersion=2.0.0-alpha-02 -DgenerateBackupPoms=false -f xmlunit-bom/pom.xml
+```
 * set the version number in `.circleci/config.yml`
 * set the version number and release date in `RELEASE-NOTES.md`
 * make sure things build as expected `mvn clean test`
